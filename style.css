@@ -129,6 +129,7 @@ h1, h2 { margin: 0; line-height: 1.2; }
 }
 .card.suggested { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .card.unaffordable { opacity: 0.5; }
+.card.unaffordable .thumb img { filter: grayscale(1); }
 .card.in-cart { background: #eef1f6; }
 
 .thumb {
@@ -355,6 +356,9 @@ input:focus-visible { outline-color: #c9a45c; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
+
+.brand em { color: #e7d9c6; }
+
 .setup-brand {
   color: var(--accent);
   margin-bottom: 0.5rem;
