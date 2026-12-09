@@ -1,0 +1,287 @@
+/* =========================================================
+   SMART WALLET SHOP  -  knapsack-powered shopping
+   ---------------------------------------------------------
+   knapsack capacity = money left in the wallet
+   item weight       = product price   (use whole numbers)
+   item value        = how useful / important the product is
+   ========================================================= */
+
+/* ---------- 1. PRODUCTS (edit names, prices, values, images here) ---------- */
+const CURRENCY = "EGP";
+
+const products = [
+  { id: 1, name: "Product 1", price: 120, value: 8, image: "images/bags/charles.jpeg" },
+  { id: 2, name: "Product 2", price: 60,  value: 6, image: "images/product2.jpg" },
+  { id: 3, name: "Product 3", price: 90,  value: 7, image: "images/product3.jpg" },
+  { id: 4, name: "Product 4", price: 45,  value: 3, image: "images/product4.jpg" },
+  { id: 5, name: "Product 5", price: 200, value: 9, image: "images/product5.jpg" },
+  { id: 6, name: "Product 6", price: 30,  value: 4, image: "images/product6.jpg" },
+  { id: 7, name: "Product 7", price: 150, value: 7, image: "images/product7.jpg" },
+  { id: 8, name: "Product 8", price: 75,  value: 5, image: "images/product8.jpg" }
+];
+
+/* ---------- 2. STATE ---------- */
+let wallet = 0;          // money the user started with
+let cartIds = [];        // ids of products in the cart
+let suggestedIds = [];   // ids of the current best combination (from knapsack)
+let notice = "";         // warning message shown in the suggestions panel
+
+/* ---------- 3. KNAPSACK (0/1, dynamic programming) ---------- */
+function knapsack(items, budget) {
+  const n = items.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(budget + 1));
+
+  for (let i = 1; i <= n; i++) {
+    const { price, value } = items[i - 1];
+    for (let b = 0; b <= budget; b++) {
+      dp[i][b] = dp[i - 1][b];                                   // skip the item
+      if (price <= b) {
+        dp[i][b] = Math.max(dp[i][b], dp[i - 1][b - price] + value); // take the item
+      }
+    }
+  }
+
+  // backtrack to find which items were chosen
+  const chosen = [];
+  let b = budget;
+  for (let i = n; i > 0; i--) {
+    if (dp[i][b] !== dp[i - 1][b]) {
+      chosen.push(items[i - 1]);
+      b -= items[i - 1].price;
+    }
+  }
+  return { totalValue: dp[n][budget], chosen: chosen.reverse() };
+}
+
+/* ---------- 4. HELPERS ---------- */
+const $ = (id) => document.getElementById(id);
+const money = (n) => `${n} ${CURRENCY}`;
+const getProduct = (id) => products.find((p) => p.id === id);
+const cartItems = () => cartIds.map(getProduct).filter(Boolean);
+const spent = () => cartItems().reduce((sum, p) => sum + p.price, 0);
+const remaining = () => wallet - spent();
+
+function esc(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/* ---------- 5. SAVE / LOAD (localStorage) ---------- */
+function saveState() {
+  try {
+    localStorage.setItem("wallet", String(wallet));
+    localStorage.setItem("cartIds", JSON.stringify(cartIds));
+  } catch (e) {
+    console.warn("Could not save to localStorage", e);
+  }
+}
+
+function loadState() {
+  try {
+    const savedWallet = localStorage.getItem("wallet");
+    if (savedWallet === null) return;
+    wallet = Number(savedWallet) || 0;
+    const ids = JSON.parse(localStorage.getItem("cartIds") || "[]");
+    // keep only ids that still exist in the products list
+    cartIds = Array.isArray(ids) ? ids.filter((id) => getProduct(id)) : [];
+  } catch (e) {
+    wallet = 0;
+    cartIds = [];
+  }
+}
+
+function clearState() {
+  try {
+    localStorage.removeItem("wallet");
+    localStorage.removeItem("cartIds");
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------- 6. ACTIONS ---------- */
+function startShopping() {
+  const amount = Math.floor(Number($("wallet-input").value));
+  if (!amount || amount <= 0) {
+    $("setup-error").textContent = "Enter a wallet amount greater than 0.";
+    return;
+  }
+  $("setup-error").textContent = "";
+  wallet = amount;
+  cartIds = [];
+  notice = "";
+  saveState();
+  render();
+}
+
+function addToCart(id) {
+  const product = getProduct(id);
+  if (!product || cartIds.includes(id) || product.price > remaining()) return;
+
+  // warn if this item was not part of the best combination
+  if (suggestedIds.length > 0 && !suggestedIds.includes(id)) {
+    notice = `${product.name} was not part of the best combination for your remaining money. It was added, but check the suggestion below.`;
+  } else {
+    notice = "";
+  }
+
+  cartIds.push(id);
+  saveState();
+  render();
+}
+
+function removeFromCart(id) {
+  cartIds = cartIds.filter((x) => x !== id);
+  notice = "";
+  saveState();
+  render();
+}
+
+function addAllSuggested() {
+  suggestedIds.forEach((id) => {
+    const product = getProduct(id);
+    if (product && !cartIds.includes(id) && product.price <= remaining()) {
+      cartIds.push(id);
+    }
+  });
+  notice = "";
+  saveState();
+  render();
+}
+
+function resetShopping() {
+  clearState();
+  wallet = 0;
+  cartIds = [];
+  suggestedIds = [];
+  notice = "";
+  $("wallet-input").value = "";
+  render();
+}
+
+/* ---------- 7. RENDER ---------- */
+function render() {
+  const started = wallet > 0;
+  $("setup").classList.toggle("hidden", started);
+  $("shop").classList.toggle("hidden", !started);
+  if (!started) return;
+
+  const left = remaining();
+
+  // wallet bar
+  $("wallet-total").textContent = money(wallet);
+  $("spent").textContent = money(spent());
+  $("remaining").textContent = money(left);
+  const percent = Math.max(0, (left / wallet) * 100);
+  const fill = $("gauge-fill");
+  fill.style.width = percent + "%";
+  fill.classList.toggle("low", percent <= 25 && left > 0);
+  fill.classList.toggle("empty", left <= 0);
+
+  // run the knapsack on products that are not in the cart and still affordable
+  const available = products.filter(
+    (p) => !cartIds.includes(p.id) && p.price <= left
+  );
+  const result = knapsack(available, left);
+  suggestedIds = result.chosen.map((p) => p.id);
+
+  renderProducts(left);
+  renderCart();
+  renderSuggestion(result, left);
+}
+
+function renderProducts(left) {
+  $("products").innerHTML = products.map((p) => {
+    const inCart = cartIds.includes(p.id);
+    const tooExpensive = !inCart && p.price > left;
+    const suggested = !inCart && suggestedIds.includes(p.id);
+
+    const classes = ["card"];
+    if (inCart) classes.push("in-cart");
+    if (tooExpensive) classes.push("unaffordable");
+    if (suggested) classes.push("suggested");
+
+    let button;
+    if (inCart) button = `<button class="btn outline small" disabled>In cart</button>`;
+    else if (tooExpensive) button = `<button class="btn outline small" disabled>Not enough money</button>`;
+    else button = `<button class="btn primary small" data-add="${p.id}">Add to cart</button>`;
+
+    return `
+      <article class="${classes.join(" ")}">
+        <div class="thumb">
+          <span>🛍️</span>
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <div class="card-name">${esc(p.name)}</div>
+          <div class="card-price">${money(p.price)}</div>
+          <div class="card-value">Value: ${p.value} / 10</div>
+          ${suggested ? '<span class="tag">Suggested</span>' : ""}
+          ${button}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderCart() {
+  const items = cartItems();
+  if (items.length === 0) {
+    $("cart").innerHTML = `<li><p class="empty-text">Your cart is empty. Add a product to start spending your wallet.</p></li>`;
+    return;
+  }
+  $("cart").innerHTML = items.map((p) => `
+    <li>
+      <span>${esc(p.name)}</span>
+      <span class="cart-price">${money(p.price)}</span>
+      <button class="remove-btn" data-remove="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>
+    </li>`).join("");
+}
+
+function renderSuggestion(result, left) {
+  const noticeEl = $("notice");
+  noticeEl.textContent = notice;
+  noticeEl.classList.toggle("hidden", !notice);
+
+  const box = $("suggestion");
+
+  if (result.chosen.length === 0) {
+    box.innerHTML = left <= 0
+      ? `<p class="empty-text">Your wallet is empty. Remove an item or start over to spend differently.</p>`
+      : `<p class="empty-text">Nothing else fits in the remaining ${money(left)}.</p>`;
+    return;
+  }
+
+  const totalPrice = result.chosen.reduce((s, p) => s + p.price, 0);
+  box.innerHTML = `
+    <ul class="suggest-list">
+      ${result.chosen.map((p) => `<li>${esc(p.name)} (${money(p.price)}, value ${p.value})</li>`).join("")}
+    </ul>
+    <p class="suggest-stats">
+      Total price: <b>${money(totalPrice)}</b><br>
+      Total value: <b>${result.totalValue}</b><br>
+      Left over: <b>${money(left - totalPrice)}</b>
+    </p>
+    <button class="btn primary" id="add-all-btn">Add all suggested</button>`;
+}
+
+/* ---------- 8. EVENTS ---------- */
+$("start-btn").addEventListener("click", startShopping);
+$("wallet-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") startShopping();
+});
+$("reset-btn").addEventListener("click", resetShopping);
+
+$("products").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-add]");
+  if (btn) addToCart(Number(btn.dataset.add));
+});
+$("cart").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-remove]");
+  if (btn) removeFromCart(Number(btn.dataset.remove));
+});
+$("suggestion").addEventListener("click", (e) => {
+  if (e.target.closest("#add-all-btn")) addAllSuggested();
+});
+
+/* ---------- 9. START ---------- */
+loadState();
+render();
