@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Wallet Shop</title>
+  <title>Wardrobe Wise</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Step 1: choose the wallet amount -->
   <section id="setup" class="setup">
     <div class="setup-card">
-      <h1>How much do you want to spend?</h1>
-      <p>Put money in your wallet. As you add items to your cart, the wallet goes down and the shop shows you the best way to use what is left.</p>
+      <div class="brand setup-brand">Wardrobe Wise</div>
+      <h1>What's your budget?</h1>
+      <p>Put money in your wallet. As you add items to your cart, the wallet goes down and the shop shows you the best
+        way to use what is left.</p>
       <div class="setup-row">
         <input id="wallet-input" type="number" min="1" step="1" placeholder="Wallet amount" inputmode="numeric">
         <button id="start-btn" class="btn primary">Start shopping</button>
@@ -25,6 +29,7 @@
   <div id="shop" class="hidden">
     <header class="wallet-bar">
       <div class="wallet-inner">
+        <div class="brand">Wardrobe Wise</div>
         <div class="wallet-main">
           <span class="wallet-label">Remaining in wallet</span>
           <strong id="remaining" class="wallet-amount">0</strong>
@@ -32,11 +37,16 @@
         <div class="wallet-meta">
           <span>Wallet: <b id="wallet-total">0</b></span>
           <span>Spent: <b id="spent">0</b></span>
+          <button id="cart-btn" class="btn ghost">Cart (<span id="cart-count">0</span>)</button>
           <button id="reset-btn" class="btn ghost">Start over</button>
         </div>
       </div>
-      <div class="gauge" aria-hidden="true"><div id="gauge-fill" class="gauge-fill"></div></div>
+      <div class="gauge" aria-hidden="true">
+        <div id="gauge-fill" class="gauge-fill"></div>
+      </div>
     </header>
+
+    <nav id="tabs" class="tabs" aria-label="Product categories"></nav>
 
     <main class="layout">
       <section>
@@ -45,10 +55,6 @@
       </section>
 
       <aside class="sidebar">
-        <div class="panel">
-          <h2 class="section-title">Your cart</h2>
-          <ul id="cart" class="cart-list"></ul>
-        </div>
 
         <div class="panel suggest">
           <h2 class="section-title">Best use of what is left</h2>
@@ -59,6 +65,20 @@
     </main>
   </div>
 
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="section-title">Your cart</h2>
+      <button id="cart-close" class="btn outline small">Close</button>
+    </div>
+    <ul id="cart" class="cart-list"></ul>
+    <div class="drawer-foot">
+      <span>Total</span>
+      <strong id="cart-total">0</strong>
+    </div>
+  </aside>
+
   <script src="script.js"></script>
 </body>
+
 </html>

@@ -10,14 +10,25 @@
 const CURRENCY = "EGP";
 
 const products = [
-  { id: 1, name: "Product 1", price: 120, value: 8, image: "images/bags/charles.jpeg" },
-  { id: 2, name: "Product 2", price: 60,  value: 6, image: "images/product2.jpg" },
-  { id: 3, name: "Product 3", price: 90,  value: 7, image: "images/product3.jpg" },
-  { id: 4, name: "Product 4", price: 45,  value: 3, image: "images/product4.jpg" },
-  { id: 5, name: "Product 5", price: 200, value: 9, image: "images/product5.jpg" },
-  { id: 6, name: "Product 6", price: 30,  value: 4, image: "images/product6.jpg" },
-  { id: 7, name: "Product 7", price: 150, value: 7, image: "images/product7.jpg" },
-  { id: 8, name: "Product 8", price: 75,  value: 5, image: "images/product8.jpg" }
+  { id: 1, name: "Charles and Keith",category: "bags", price: 500, value: 8, image: "images/bags/charles.jpeg" },
+  { id: 2, name: "Polene Cyme Beige",category: "bags", price: 1000,  value: 6, image: "images/bags/cymeBeige.jpeg" },
+  { id: 3, name: "Polene Cyme Brown",category: "bags", price: 1500,  value: 7, image: "images/bags/cymeBrown.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/polene1.jpeg" },
+  { id: 5, name: "Pink flat shoes",category: "shoes", price: 700, value: 9, image: "images/shoes/flat2.jpeg" },
+  { id: 6, name: "Brown suede flat shoes",category: "shoes", price: 550,  value: 4, image: "images/shoes/heels1.jpeg" },
+  { id: 7, name: "Brown satin kitten heels",category: "shoes", price: 850, value: 7, image: "images/shoes/heels2.jpeg" },
+  { id: 8, name: "Pink Coach kitten heels",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels3.jpeg" },
+  { id: 9, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat7.jpeg" },
+  { id: 10, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/sweater3.jpeg" },
+  { id: 11, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat9.jpeg" },
+ 
+];
+
+const CATEGORIES = [
+  { key: "all",   label: "All" },
+  { key: "shoes", label: "Shoes" },
+  { key: "bags",  label: "Bags" },
+  { key: "tops",  label: "Tops" }
 ];
 
 /* ---------- 2. STATE ---------- */
@@ -25,6 +36,8 @@ let wallet = 0;          // money the user started with
 let cartIds = [];        // ids of products in the cart
 let suggestedIds = [];   // ids of the current best combination (from knapsack)
 let notice = "";         // warning message shown in the suggestions panel
+let currentCategory = "all";   // which "page" is showing
+let cartOpen = false;          // is the cart drawer open
 
 /* ---------- 3. KNAPSACK (0/1, dynamic programming) ---------- */
 function knapsack(items, budget) {
@@ -65,6 +78,36 @@ function esc(text) {
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
+}
+
+/* ---------- CATEGORY PAGES ---------- */
+function readCategoryFromHash() {
+  const key = location.hash.replace("#", "");
+  currentCategory = CATEGORIES.some((c) => c.key === key) ? key : "all";
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = CATEGORIES.map((c) => {
+    const count = c.key === "all"
+      ? products.length
+      : products.filter((p) => p.category === c.key).length;
+    const active = c.key === currentCategory ? " active" : "";
+    return `<button class="tab${active}" data-cat="${c.key}">${c.label}<span class="count">${count}</span></button>`;
+  }).join("");
+}
+
+/* ---------- CART DRAWER ---------- */
+function syncCart() {
+  $("cart-drawer").classList.toggle("open", cartOpen);
+  $("cart-drawer").setAttribute("aria-hidden", String(!cartOpen));
+  $("cart-overlay").classList.toggle("hidden", !cartOpen);
+}
+function openCart()  { cartOpen = true;  syncCart(); }
+function closeCart() { cartOpen = false; syncCart(); }
+
+function updateCartButton() {
+  $("cart-count").textContent = cartIds.length;
+  $("cart-total").textContent = money(spent());
 }
 
 /* ---------- 5. SAVE / LOAD (localStorage) ---------- */
@@ -155,6 +198,8 @@ function resetShopping() {
   suggestedIds = [];
   notice = "";
   $("wallet-input").value = "";
+  cartOpen = false;
+  syncCart();
   render();
 }
 
@@ -184,13 +229,24 @@ function render() {
   const result = knapsack(available, left);
   suggestedIds = result.chosen.map((p) => p.id);
 
+  renderTabs();
   renderProducts(left);
   renderCart();
+  updateCartButton();
   renderSuggestion(result, left);
 }
 
 function renderProducts(left) {
-  $("products").innerHTML = products.map((p) => {
+  const visible = currentCategory === "all"
+    ? products
+    : products.filter((p) => p.category === currentCategory);
+
+  if (visible.length === 0) {
+    $("products").innerHTML = `<p class="empty-text">No products in this category yet.</p>`;
+    return;
+  }
+
+  $("products").innerHTML = visible.map((p) => {
     const inCart = cartIds.includes(p.id);
     const tooExpensive = !inCart && p.price > left;
     const suggested = !inCart && suggestedIds.includes(p.id);
@@ -230,8 +286,14 @@ function renderCart() {
   }
   $("cart").innerHTML = items.map((p) => `
     <li>
-      <span>${esc(p.name)}</span>
-      <span class="cart-price">${money(p.price)}</span>
+      <div class="cart-thumb">
+        <span>🛍️</span>
+        <img src="${esc(p.image)}" alt="" onerror="this.remove()">
+      </div>
+      <div class="cart-info">
+        <span class="cart-name">${esc(p.name)}</span>
+        <span class="cart-price">${money(p.price)}</span>
+      </div>
       <button class="remove-btn" data-remove="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>
     </li>`).join("");
 }
@@ -253,7 +315,7 @@ function renderSuggestion(result, left) {
   const totalPrice = result.chosen.reduce((s, p) => s + p.price, 0);
   box.innerHTML = `
     <ul class="suggest-list">
-      ${result.chosen.map((p) => `<li>${esc(p.name)} (${money(p.price)}, value ${p.value})</li>`).join("")}
+      ${result.chosen.map((p) => `<li>${esc(p.name)} (${p.category}, ${money(p.price)}, value ${p.value})</li>`).join("")}
     </ul>
     <p class="suggest-stats">
       Total price: <b>${money(totalPrice)}</b><br>
@@ -282,6 +344,23 @@ $("suggestion").addEventListener("click", (e) => {
   if (e.target.closest("#add-all-btn")) addAllSuggested();
 });
 
+$("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cat]");
+  if (btn) location.hash = btn.dataset.cat;
+});
+window.addEventListener("hashchange", () => {
+  readCategoryFromHash();
+  render();
+});
+
+$("cart-btn").addEventListener("click", openCart);
+$("cart-close").addEventListener("click", closeCart);
+$("cart-overlay").addEventListener("click", closeCart);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeCart();
+});
+
 /* ---------- 9. START ---------- */
 loadState();
+readCategoryFromHash();
 render();
