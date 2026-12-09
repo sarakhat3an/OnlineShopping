@@ -399,36 +399,3 @@ input:focus-visible { outline-color: #c9a45c; }
   font-size: 0.9rem;
   letter-spacing: 0.03em;
 }
-
-
-/* ---------- brand (top left) ---------- */
-.wallet-bar .brand {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: #fff;
-  line-height: 1;
-}
-.wallet-bar .brand-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-.wallet-bar .brand-name em {
-  font-style: italic;
-  font-weight: 500;
-  color: #d9b866;            /* soft gold */
-}
-.wallet-bar .brand-tag {
-  margin-top: 0.4rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-@media (max-width: 860px) {
-  .wallet-bar .brand { flex-basis: 100%; }
-  .wallet-bar .brand-name { font-size: 1.6rem; }
-}
