@@ -10,16 +10,16 @@
 const CURRENCY = "EGP";
 
 const products = [
-  { id: 1, name: "Charles and Keith",category: "bags", price: 500, value: 8, image: "images/bags/charles.jpeg" },
-  { id: 3, name: "Polene Cyme Brown",category: "bags", price: 1500,  value: 7, image: "images/bags/cymeBrown.jpeg" },
+  { id: 1, name: "Charles and Keith sholder bag pink",category: "bags", price: 500, value: 8, image: "images/bags/charles.jpeg" },
+  { id: 3, name: "Polene Cyme Brown",category: "bags", price: 1200,  value: 7, image: "images/bags/cymeBrown.jpeg" },
   { id: 4, name: "Polene numéro mini beige",category: "bags", price: 900,  value: 3, image: "images/bags/polene1.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/Jacquemus2.jpeg" },
+  { id: 4, name: "Jacquemus crossbody black",category: "bags", price: 750,  value: 3, image: "images/bags/Jacquemus2.jpeg" },
   { id: 2, name: "Polene Cyme Beige",category: "bags", price: 1000,  value: 6, image: "images/bags/cymeBeige.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/miumiu1.jpeg" },
+  { id: 4, name: "Miu miu plum",category: "bags", price: 800,  value: 3, image: "images/bags/miumiu1.jpeg" },
   { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/polene2.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/Jacquemus1.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/longshamp.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/coach1.jpeg" },
+  { id: 4, name: "Jacquemus crossbody brown",category: "bags", price: 750,  value: 3, image: "images/bags/Jacquemus1.jpeg" },
+  { id: 4, name: "Longshamp large off white",category: "bags", price: 650,  value: 3, image: "images/bags/longshamp.jpeg" },
+  { id: 4, name: "Coach shoulder bag brown",category: "bags", price: 700,  value: 3, image: "images/bags/coach1.jpeg" },
   
 
 
