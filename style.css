@@ -359,3 +359,76 @@ input:focus-visible { outline-color: #c9a45c; }
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
+
+/* category bar styled as a menu */
+.tabs {
+  justify-content: center;
+  gap: 2rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 0.2rem 1.25rem 0;
+  margin: 0;
+  max-width: none;
+}
+.tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.8rem 0.2rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.tab:hover { border-bottom-color: var(--line); }
+.tab.active {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.tab .count { display: none; }
+
+@media (max-width: 600px) {
+  .tabs { justify-content: flex-start; gap: 1.4rem; }
+}
+
+.announce {
+  background: #c9a45c; ;
+  color: #fff;
+  text-align: center;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+
+/* ---------- brand (top left) ---------- */
+.wallet-bar .brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #fff;
+  line-height: 1;
+}
+.wallet-bar .brand-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.wallet-bar .brand-name em {
+  font-style: italic;
+  font-weight: 500;
+  color: #d9b866;            /* soft gold */
+}
+.wallet-bar .brand-tag {
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 860px) {
+  .wallet-bar .brand { flex-basis: 100%; }
+  .wallet-bar .brand-name { font-size: 1.6rem; }
+}

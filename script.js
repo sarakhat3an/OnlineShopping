@@ -11,17 +11,45 @@ const CURRENCY = "EGP";
 
 const products = [
   { id: 1, name: "Charles and Keith",category: "bags", price: 500, value: 8, image: "images/bags/charles.jpeg" },
-  { id: 2, name: "Polene Cyme Beige",category: "bags", price: 1000,  value: 6, image: "images/bags/cymeBeige.jpeg" },
   { id: 3, name: "Polene Cyme Brown",category: "bags", price: 1500,  value: 7, image: "images/bags/cymeBrown.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/polene1.jpeg" },
+  { id: 4, name: "Polene numéro mini beige",category: "bags", price: 900,  value: 3, image: "images/bags/polene1.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/Jacquemus2.jpeg" },
+  { id: 2, name: "Polene Cyme Beige",category: "bags", price: 1000,  value: 6, image: "images/bags/cymeBeige.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/miumiu1.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/polene2.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/Jacquemus1.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/longshamp.jpeg" },
+  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/coach1.jpeg" },
+  
+
+
   { id: 5, name: "Pink flat shoes",category: "shoes", price: 700, value: 9, image: "images/shoes/flat2.jpeg" },
-  { id: 6, name: "Brown suede flat shoes",category: "shoes", price: 550,  value: 4, image: "images/shoes/heels1.jpeg" },
-  { id: 7, name: "Brown satin kitten heels",category: "shoes", price: 850, value: 7, image: "images/shoes/heels2.jpeg" },
+  { id: 6, name: "Zara brown suede flat shoes",category: "shoes", price: 650,  value: 4, image: "images/shoes/heels1.jpeg" },
+  { id: 7, name: "Ming brown satin kitten heels",category: "shoes", price: 850, value: 7, image: "images/shoes/heels2.jpeg" },
   { id: 8, name: "Pink Coach kitten heels",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels3.jpeg" },
-  { id: 9, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat7.jpeg" },
-  { id: 10, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/sweater3.jpeg" },
-  { id: 11, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat9.jpeg" },
- 
+  { id: 8, name: "Puma light blue sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/puma1.jpeg" },
+  { id: 8, name: "Addidas spezial navy blue",category: "shoes", price: 650,  value: 5, image: "images/shoes/samba2.jpeg" },
+  { id: 8, name: "Addidas gazelle baby pink special",category: "shoes", price: 700,  value: 5, image: "images/shoes/samba1.jpeg" },
+  { id: 8, name: "Saint Lauren classic heels black",category: "shoes", price: 899,  value: 5, image: "images/shoes/heels5.jpeg" },
+  { id: 8, name: "Ming verne heels cherry red",category: "shoes", price: 950,  value: 5, image: "images/shoes/heels6.jpeg" },
+  { id: 8, name: "Chanel classic flat shoes brown",category: "shoes", price: 750,  value: 5, image: "images/shoes/flat5.jpeg" },
+  { id: 8, name: "Suede flat shoes beige",category: "shoes", price: 850,  value: 5, image: "images/shoes/flat6.jpeg" },
+  { id: 8, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/puma2.jpeg" },
+
+  
+  { id: 9, name: "Short Trench coat beige",category: "tops", price: 1750,  value: 5, image: "images/tops/coat7.jpeg" },
+  { id: 10, name: "Knitted sweter grey",category: "tops", price: 950,  value: 5, image: "images/tops/sweater3.jpeg" },
+  { id: 11, name: "Knitted buttons cardigan",category: "tops", price: 899,  value: 5, image: "images/tops/sweater2.jpeg" },
+  { id: 12, name: "Short leather jacket burgandy",category: "tops", price: 2000,  value: 5, image: "images/tops/coat9.jpeg" },
+  { id: 13, name: "Short wool jacket checkered",category: "tops", price: 1550,  value: 5, image: "images/tops/coat3.jpeg" },
+  { id: 13, name: "Puma jacket multicolor",category: "tops", price: 1300,  value: 5, image: "images/tops/sweater5.jpeg" },
+  { id: 13, name: "Henley top baby pink",category: "tops", price: 790,  value: 5, image: "images/tops/sweater6.jpeg" },
+  { id: 13, name: "Stripes shirt light blue",category: "tops", price: 550,  value: 5, image: "images/tops/shirt1.jpeg" },
+  { id: 13, name: "Zip up jacket baby blue",category: "tops", price: 690,  value: 5, image: "images/tops/sweater.jpeg" },
+  { id: 13, name: "Linen blouse offwhite",category: "tops", price: 700,  value: 5, image: "images/tops/blouse1.jpeg" },
+  { id: 13, name: "Short wool jacket warm grey",category: "tops", price: 1550,  value: 5, image: "images/tops/coat12.jpeg" },
+  { id: 13, name: "Off shoulder sweater grey",category: "tops", price: 650,  value: 5, image: "images/tops/sweater7.jpeg" },
+{ id: 13, name: "Bella shirt grey",category: "tops", price: 480,  value: 5, image: "images/tops/shirt2.jpeg" }, 
 ];
 
 const CATEGORIES = [
