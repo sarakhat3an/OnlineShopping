@@ -49,7 +49,7 @@ const products = [
   { id: 32, name: "Linen blouse offwhite",category: "tops", price: 700,  value: 5, image: "images/tops/blouse1.jpeg" },
   { id: 33, name: "Short wool jacket warm grey",category: "tops", price: 1550,  value: 5, image: "images/tops/coat12.jpeg" },
   { id: 34, name: "Off shoulder sweater grey",category: "tops", price: 650,  value: 5, image: "images/tops/sweater7.jpeg" },
-{ id: 35, name: "Bella shirt grey",category: "tops", price: 480,  value: 5, image: "images/tops/shirt2.jpeg" }, 
+  { id: 35, name: "Bella shirt grey",category: "tops", price: 480,  value: 5, image: "images/tops/shirt2.jpeg" }, 
 ];
 
 const CATEGORIES = [
