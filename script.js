@@ -34,8 +34,17 @@ const products = [
   { id: 19, name: "Ming verne heels cherry red",category: "shoes", price: 950,  value: 5, image: "images/shoes/heels6.jpeg" },
   { id: 20, name: "Chanel classic flat shoes brown",category: "shoes", price: 750,  value: 5, image: "images/shoes/flat5.jpeg" },
   { id: 21, name: "Suede flat shoes beige",category: "shoes", price: 850,  value: 5, image: "images/shoes/flat6.jpeg" },
-  { id: 22, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/puma2.jpeg" },
-
+  { id: 22, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/flat7.jpeg" },
+  { id: 23, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels7.jpeg" },
+  { id: 24, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels9.jpeg" },
+  { id: 25, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels10.jpeg" },
+  { id: 26, name: "Puma browrs",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels14.jpeg" },
+  { id: 27, name: "Puma  sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels12.jpeg" },
+  { id: 28, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels13.jpeg" },
+  { id: 29, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels15.jpeg" },
+  { id: 39, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/puma3.jpeg" },
+  { id: 31, name: "Puma brown sneakers",category: "shoes", price: 750,  value: 5, image: "images/shoes/samba4.jpeg" },
+  
   
   { id: 23, name: "Short Trench coat beige",category: "tops", price: 1750,  value: 5, image: "images/tops/coat7.jpeg" },
   { id: 24, name: "Knitted sweter grey",category: "tops", price: 950,  value: 5, image: "images/tops/sweater3.jpeg" },
@@ -50,13 +59,28 @@ const products = [
   { id: 33, name: "Short wool jacket warm grey",category: "tops", price: 1550,  value: 5, image: "images/tops/coat12.jpeg" },
   { id: 34, name: "Off shoulder sweater grey",category: "tops", price: 650,  value: 5, image: "images/tops/sweater7.jpeg" },
   { id: 35, name: "Bella shirt grey",category: "tops", price: 480,  value: 5, image: "images/tops/shirt2.jpeg" }, 
+
+
+  { id: 45, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-w2.jpeg" },
+  { id: 38, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-checkered.jpeg" }, 
+  { id: 37, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-b2.jpeg" }, 
+  { id: 39, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-checkered2.jpeg" }, 
+  { id: 40, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-checkered3.jpeg" }, 
+  { id: 41, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-checkered4.jpeg" },
+  { id: 42, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-n.jpeg" },
+  { id: 43, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-g.jpeg" },
+  { id: 44, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-p.jpeg" },
+  { id: 45, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-w.jpeg" },
+  { id: 36, name: "Bella shirt grey",category: "scarves", price: 480,  value: 5, image: "images/scarves/scarf-b.jpeg" },
+
 ];
 
 const CATEGORIES = [
   { key: "all",   label: "All" },
   { key: "shoes", label: "Shoes" },
   { key: "bags",  label: "Bags" },
-  { key: "tops",  label: "Tops" }
+  { key: "tops",  label: "Tops" },
+  {key: "scarves", label: "Scarves"}
 ];
 
 /* ---------- 2. STATE ---------- */
