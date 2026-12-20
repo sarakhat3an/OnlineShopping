@@ -5,23 +5,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wardrobe Wise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- Step 1: choose the wallet amount -->
+  <!-- Step 1: preferences + budget -->
   <section id="setup" class="setup">
     <div class="setup-card">
       <div class="brand setup-brand">Wardrobe Wise</div>
-      <h1>What's your budget?</h1>
-      <p>Put money in your wallet. As you add items to your cart, the wallet goes down and the shop shows you the best
-        way to use what is left.</p>
-      <div class="setup-row">
-        <input id="wallet-input" type="number" min="1" step="1" placeholder="Wallet amount" inputmode="numeric">
-        <button id="start-btn" class="btn primary">Start shopping</button>
+      
+      <p id="setup-text"></p>
+
+      <h1 class="pref-title">What is your interests?</h1>
+      <div id="pref-categories"></div>
+
+      <h2 class="pref-title">Favorite colors <span class="pref-hint">(optional)</span></h2>
+      <div id="pref-colors" class="swatches"></div>
+
+      <div id="budget-box">
+        <p id="setup-title">What's your budget?</p>
+    
+        <div class="setup-row">
+          <input id="wallet-input" type="number" min="1" step="1" placeholder="Wallet amount" inputmode="numeric">
+          <button id="start-btn" class="btn primary">Start shopping</button>
+        </div>
+        <p id="setup-error" class="error" role="alert"></p>
       </div>
-      <p id="setup-error" class="error" role="alert"></p>
+
+      <div id="edit-actions" class="setup-row hidden">
+        <button id="save-prefs-btn" class="btn primary">Save preferences</button>
+        <button id="cancel-prefs-btn" class="btn outline">Cancel</button>
+      </div>
     </div>
   </section>
 
@@ -29,7 +47,7 @@
   <div id="shop" class="hidden">
     <header class="wallet-bar">
       <div class="wallet-inner">
-        <div class="brand">Wardrobe Wise</div>
+        <div class="brand">Wardrobe <em>Wise</em></div>
         <div class="wallet-main">
           <span class="wallet-label">Remaining in wallet</span>
           <strong id="remaining" class="wallet-amount">0</strong>
@@ -37,6 +55,7 @@
         <div class="wallet-meta">
           <span>Wallet: <b id="wallet-total">0</b></span>
           <span>Spent: <b id="spent">0</b></span>
+          <button id="prefs-btn" class="btn ghost">Preferences</button>
           <button id="cart-btn" class="btn ghost">Cart (<span id="cart-count">0</span>)</button>
           <button id="reset-btn" class="btn ghost">Start over</button>
         </div>
@@ -45,6 +64,14 @@
         <div id="gauge-fill" class="gauge-fill"></div>
       </div>
     </header>
+
+    <div class="banner">
+      <img src="images/banner2.jpeg" alt="">
+      <div class="banner-text">
+        <h1 class="banner-title">Wardrobe <em>Wise</em></h1>
+        <p class="banner-tagline">Your budget, styled perfectly.</p>
+      </div>
+    </div>
 
     <nav id="tabs" class="tabs" aria-label="Product categories"></nav>
 
@@ -55,7 +82,6 @@
       </section>
 
       <aside class="sidebar">
-
         <div class="panel suggest">
           <h2 class="section-title">Best use of what is left</h2>
           <p id="notice" class="notice hidden" role="status"></p>

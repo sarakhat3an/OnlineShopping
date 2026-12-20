@@ -10,26 +10,149 @@
 const CURRENCY = "EGP";
 
 const products = [
-  { id: 1, name: "Charles and Keith",category: "bags", price: 500, value: 8, image: "images/bags/charles.jpeg" },
-  { id: 2, name: "Polene Cyme Beige",category: "bags", price: 1000,  value: 6, image: "images/bags/cymeBeige.jpeg" },
-  { id: 3, name: "Polene Cyme Brown",category: "bags", price: 1500,  value: 7, image: "images/bags/cymeBrown.jpeg" },
-  { id: 4, name: "Polene",category: "bags", price: 900,  value: 3, image: "images/bags/polene1.jpeg" },
-  { id: 5, name: "Pink flat shoes",category: "shoes", price: 700, value: 9, image: "images/shoes/flat2.jpeg" },
-  { id: 6, name: "Brown suede flat shoes",category: "shoes", price: 550,  value: 4, image: "images/shoes/heels1.jpeg" },
-  { id: 7, name: "Brown satin kitten heels",category: "shoes", price: 850, value: 7, image: "images/shoes/heels2.jpeg" },
-  { id: 8, name: "Pink Coach kitten heels",category: "shoes", price: 750,  value: 5, image: "images/shoes/heels3.jpeg" },
-  { id: 9, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat7.jpeg" },
-  { id: 10, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/sweater3.jpeg" },
-  { id: 11, name: "Pink Coach kitten heels",category: "tops", price: 750,  value: 5, image: "images/tops/coat9.jpeg" },
- 
+  /* ---------- bags (value 5) ---------- */
+  //{ id: 1,  name: "Charles and Keith sholder bag pink", category: "bags", price: 500,  value: 5, color: "pink",  image: "images/bags/charles.jpeg" },
+  { id: 2,  name: "Polene Cyme Brown",                  category: "bags", price: 1200, value: 5, color: "brown", image: "images/bags/cymeBrown.jpeg" },
+  { id: 3,  name: "Polene numéro mini beige",           category: "bags", price: 900,  value: 5, color: "beige", image: "images/bags/polene1.jpeg" },
+  { id: 4,  name: "Jacquemus crossbody black",          category: "bags", price: 750,  value: 5, color: "black", image: "images/bags/Jacquemus2.jpeg" },
+  { id: 5,  name: "Polene Cyme Beige",                  category: "bags", price: 1000, value: 5, color: "beige", image: "images/bags/cymeBeige.jpeg" },
+  { id: 6,  name: "Miu miu plum",                       category: "bags", price: 800,  value: 5, color: "purple", image: "images/bags/miumiu1.jpeg" },
+  { id: 7,  name: "Polene numéro mini dark brown",      category: "bags", price: 900,  value: 5, color: "brown", image: "images/bags/polene2.jpeg" },
+  { id: 8,  name: "Jacquemus crossbody brown",          category: "bags", price: 750,  value: 5, color: "brown", image: "images/bags/Jacquemus1.jpeg" },
+  { id: 9,  name: "Longshamp large off white",          category: "bags", price: 650,  value: 5, color: "white", image: "images/bags/longshamp.jpeg" },
+  { id: 10, name: "Coach shoulder bag brown",           category: "bags", price: 700,  value: 5, color: "brown", image: "images/bags/coach1.jpeg" },
+
+  /* ---------- shoes (value 5) ---------- */
+  { id: 11, name: "Pink flat shoes",                    category: "shoes", price: 700, value: 5, color: "pink",  image: "images/shoes/flat2.jpeg" },
+  { id: 12, name: "Zara brown suede flat shoes",        category: "shoes", price: 650, value: 5, color: "brown", image: "images/shoes/heels1.jpeg" },
+  { id: 13, name: "Ming brown satin kitten heels",      category: "shoes", price: 850, value: 5, color: "brown", image: "images/shoes/heels2.jpeg" },
+  { id: 14, name: "Pink Coach kitten heels",            category: "shoes", price: 750, value: 5, color: "pink",  image: "images/shoes/heels3.jpeg" },
+  { id: 15, name: "Puma light blue sneakers",           category: "shoes", price: 750, value: 5, color: "blue",  image: "images/shoes/puma1.jpeg" },
+  { id: 16, name: "Addidas spezial navy blue",          category: "shoes", price: 650, value: 5, color: "blue",  image: "images/shoes/samba2.jpeg" },
+  { id: 17, name: "Addidas gazelle baby pink special",  category: "shoes", price: 700, value: 5, color: "pink",  image: "images/shoes/samba1.jpeg" },
+  { id: 18, name: "Saint Lauren classic heels black",   category: "shoes", price: 899, value: 5, color: "black", image: "images/shoes/heels5.jpeg" },
+  { id: 19, name: "Ming verne heels cherry red",        category: "shoes", price: 950, value: 5, color: "red",   image: "images/shoes/heels6.jpeg" },
+  { id: 20, name: "Chanel classic flat shoes brown",    category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/flat5.jpeg" },
+  { id: 21, name: "Suede flat shoes beige",             category: "shoes", price: 850, value: 5, color: "beige", image: "images/shoes/flat6.jpeg" },
+  // the next 9 all share the name "Puma brown sneakers": check each photo and rename / recolor
+  { id: 22, name: "Ming beige flat shoes",                category: "shoes", price: 750, value: 5, color: "beige", image: "images/shoes/flat7.jpeg" },
+  { id: 23, name: "Zara off white lace heels",         category: "shoes", price: 750, value: 5, color: "beige", image: "images/shoes/heels7.jpeg" },
+  { id: 24, name: "Miu miu deep red lace heels",                category: "shoes", price: 750, value: 5, color: "red", image: "images/shoes/heels9.jpeg" },
+  { id: 25, name: "Zara sudede heels",                category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/heels10.jpeg" },
+  { id: 26, name: "Ming jeans heels",                        category: "shoes", price: 750, value: 5, color: "blue", image: "images/shoes/heels14.jpeg" },
+  { id: 27, name: "Zara verne black heels",                     category: "shoes", price: 750, value: 5, color: "black",      image: "images/shoes/heels12.jpeg" },  // TODO: set from photo
+  { id: 28, name: "Zara verne black heels",                category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/heels13.jpeg" },
+  { id: 29, name: "Satin black heels",                category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/heels15.jpeg" },
+  { id: 30, name: "Puma black and pink sneakers",                category: "shoes", price: 750, value: 5, color: "black", image: "images/shoes/puma3.jpeg" },
+  { id: 31, name: "Samba white and pink sneakers",                category: "shoes", price: 750, value: 5, color: "white", image: "images/shoes/samba4.jpeg" },
+
+  /* ---------- tops (value 6) ---------- */
+  { id: 32, name: "Short Trench coat beige",            category: "tops", price: 1750, value: 6, color: "beige", image: "images/tops/coat7.jpeg" },
+  { id: 33, name: "Knitted sweter grey",                category: "tops", price: 950,  value: 6, color: "grey",  image: "images/tops/sweater3.jpeg" },
+  { id: 34, name: "Knitted buttons cardigan dark red",           category: "tops", price: 899,  value: 6, color: "red",      image: "images/tops/sweater2.jpeg" },  // TODO: set from photo
+  { id: 35, name: "Short leather jacket burgandy",      category: "tops", price: 2000, value: 6, color: "red",   image: "images/tops/coat9.jpeg" },
+  { id: 36, name: "Short wool jacket checkered",        category: "tops", price: 1550, value: 6, color: "brown",      image: "images/tops/coat3.jpeg" },     // TODO: set from photo
+  { id: 37, name: "Puma jacket multicolor",             category: "tops", price: 1300, value: 6, color: "pink",      image: "images/tops/sweater5.jpeg" },  // multicolor: no single color
+  { id: 38, name: "Henley top baby pink",               category: "tops", price: 790,  value: 6, color: "pink",  image: "images/tops/sweater6.jpeg" },
+  { id: 39, name: "Stripes shirt light blue",           category: "tops", price: 550,  value: 6, color: "blue",  image: "images/tops/shirt1.jpeg" },
+  { id: 40, name: "Zip up jacket baby blue",            category: "tops", price: 690,  value: 6, color: "blue",  image: "images/tops/sweater.jpeg" },
+  { id: 41, name: "Linen blouse offwhite",              category: "tops", price: 700,  value: 6, color: "white", image: "images/tops/blouse1.jpeg" },
+  { id: 42, name: "Short wool jacket warm grey",        category: "tops", price: 1550, value: 6, color: "brown",  image: "images/tops/coat12.jpeg" },
+  { id: 43, name: "Off shoulder sweater grey",          category: "tops", price: 650,  value: 6, color: "grey",  image: "images/tops/sweater7.jpeg" },
+  { id: 44, name: "Bella shirt grey",                   category: "tops", price: 480,  value: 6, color: "grey",  image: "images/tops/shirt2.jpeg" },
+
+  /* ---------- scarves (value 3) ---------- */
+  // all 11 are named "Bella shirt grey", so I left the colors empty: set them from the photos
+  { id: 45, name: "Wool scarf white", category: "scarves", price: 480, value: 3, color: "white", image: "images/scarves/scarf-w2.jpeg" },
+  { id: 46, name: "Wool checkerd scarf beige", category: "scarves", price: 480, value: 3, color: "beige", image: "images/scarves/scarf-checkered.jpeg" },
+  { id: 47, name: "Wool brown scarf brown", category: "scarves", price: 480, value: 3, color: "brown", image: "images/scarves/scarf-b2.jpeg" },
+  { id: 48, name: "Wool chekered scarf blue and beige", category: "scarves", price: 480, value: 3, color: "blue", image: "images/scarves/scarf-checkered2.jpeg" },
+  { id: 49, name: "Wool chekered scarf brown and beige", category: "scarves", price: 480, value: 3, color: "beige", image: "images/scarves/scarf-checkered3.jpeg" },
+  { id: 50, name: "Wool chekered scarf pink and grey", category: "scarves", price: 480, value: 3, color: "pink", image: "images/scarves/scarf-checkered4.jpeg" },
+  { id: 51, name: "Wool chekered scarf navy blue", category: "scarves", price: 480, value: 3, color: "blue", image: "images/scarves/scarf-n.jpeg" },
+  { id: 52, name: "Wool chekered scarf grey", category: "scarves", price: 480, value: 3, color: "grey", image: "images/scarves/scarf-g.jpeg" },
+  { id: 53, name: "Wool chekered scarf pink", category: "scarves", price: 480, value: 3, color: "pink", image: "images/scarves/scarf-p.jpeg" },
+  { id: 54, name: "Wool scarf ivory", category: "scarves", price: 480, value: 3, color: "white", image: "images/scarves/scarf-w.jpeg" },
+  { id: 55, name: "Wool chekered scarf beige", category: "scarves", price: 480, value: 3, color: "beige", image: "images/scarves/scarf-b.jpeg" }
 ];
 
 const CATEGORIES = [
   { key: "all",   label: "All" },
   { key: "shoes", label: "Shoes" },
   { key: "bags",  label: "Bags" },
-  { key: "tops",  label: "Tops" }
+  { key: "tops",  label: "Tops" },
+  {key: "scarves", label: "Scarves"}
 ];
+
+/* ---------- PERSONALIZATION: colors, preferences, personal value ---------- */
+const LEVELS = [
+  { key: "love", label: "Love it", weight: 1.5 },
+  { key: "ok",   label: "OK",      weight: 1 },
+  { key: "skip", label: "Skip",    weight: 0.3 }
+];
+const COLOR_BONUS = 2;
+
+
+const COLORS = [
+  { key: "black",  label: "Black",  hex: "#1f1a1d", words: "black" },
+  { key: "white",  label: "White",  hex: "#f7f3ec", words: "off ?white|white|ivory" },
+  { key: "beige",  label: "Beige",  hex: "#d9c3a0", words: "beige|nude|camel|cream" },
+  { key: "brown",  label: "Brown",  hex: "#7a5236", words: "brown|chocolate" },
+  { key: "grey",   label: "Grey",   hex: "#9a9499", words: "grey|gray" },
+  { key: "pink",   label: "Pink",   hex: "#e8a5b8", words: "pink|blush" },
+  { key: "red",    label: "Red",    hex: "#b3283a", words: "red|cherry|burgandy|burgundy" },
+  { key: "blue",   label: "Blue",   hex: "#6f9ac8", words: "blue|navy" },
+  { key: "purple", label: "Purple", hex: "#6d3b6e", words: "plum|purple|lilac" }
+];
+
+function detectColor(name) {
+  const hit = COLORS.find((c) => new RegExp(`\\b(${c.words})\\b`, "i").test(name));
+  return hit ? hit.key : "";
+}
+
+// unique ids + a color for every product (add  color: "beige"  to a product to override)
+products.forEach((p, i) => {
+  p.id = i + 1;
+  p.color = p.color || detectColor(p.name);
+});
+
+function defaultPrefs() {
+  const categories = {};
+  CATEGORIES.filter((c) => c.key !== "all").forEach((c) => { categories[c.key] = "ok"; });
+  return { categories, colors: [] };
+}
+let prefs = defaultPrefs();     // { categories: {shoes: "love", ...}, colors: ["beige", ...] }
+let editingPrefs = false;       // true while the preferences screen is open
+
+// the knapsack value: base value x category weight + color bonus (whole number)
+function personalValue(p) {
+  const level = LEVELS.find((l) => l.key === prefs.categories[p.category]) || LEVELS[1];
+  const bonus = p.color && prefs.colors.includes(p.color) ? COLOR_BONUS : 0;
+  return Math.max(0, Math.round(p.value * level.weight + bonus));
+}
+
+function colorLabel(key) {
+  return (COLORS.find((c) => c.key === key) || {}).label || key;
+}
+
+// short reason shown under each suggested item
+function whyText(p) {
+  const parts = [];
+  if (prefs.categories[p.category] === "love") {
+    const cat = (CATEGORIES.find((c) => c.key === p.category) || {}).label || p.category;
+    parts.push(`love ${cat.toLowerCase()}`);
+  }
+  if (p.color && prefs.colors.includes(p.color)) {
+    parts.push(`picked ${colorLabel(p.color).toLowerCase()}`);
+  }
+  return parts.length ? `You ${parts.join(" and ")}` : "Great value for your budget";
+}
+
+// "Match for you" stars on the product cards (relative to the best match)
+function matchHtml(p, maxPV) {
+  const stars = Math.max(1, Math.round((personalValue(p) / maxPV) * 5));
+  return `<div class="card-value"><span class="stars" aria-hidden="true">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</span> Match for you: ${stars}/5</div>`;
+}
 
 /* ---------- 2. STATE ---------- */
 let wallet = 0;          // money the user started with
@@ -115,6 +238,7 @@ function saveState() {
   try {
     localStorage.setItem("wallet", String(wallet));
     localStorage.setItem("cartIds", JSON.stringify(cartIds));
+    localStorage.setItem("prefs", JSON.stringify(prefs));
   } catch (e) {
     console.warn("Could not save to localStorage", e);
   }
@@ -126,21 +250,86 @@ function loadState() {
     if (savedWallet === null) return;
     wallet = Number(savedWallet) || 0;
     const ids = JSON.parse(localStorage.getItem("cartIds") || "[]");
-    // keep only ids that still exist in the products list
     cartIds = Array.isArray(ids) ? ids.filter((id) => getProduct(id)) : [];
+
+    // preferences (validated, so bad saved data can't break the page)
+    const saved = JSON.parse(localStorage.getItem("prefs") || "null");
+    const base = defaultPrefs();
+    if (saved && typeof saved === "object") {
+      Object.keys(base.categories).forEach((key) => {
+        const level = saved.categories && saved.categories[key];
+        if (LEVELS.some((l) => l.key === level)) base.categories[key] = level;
+      });
+      if (Array.isArray(saved.colors)) {
+        base.colors = saved.colors.filter((k) => COLORS.some((c) => c.key === k));
+      }
+    }
+    prefs = base;
   } catch (e) {
     wallet = 0;
     cartIds = [];
+    prefs = defaultPrefs();
   }
 }
-
 function clearState() {
   try {
     localStorage.removeItem("wallet");
     localStorage.removeItem("cartIds");
+    localStorage.removeItem("prefs");
   } catch (e) { /* ignore */ }
 }
 
+/* ---------- PREFERENCES SCREEN ---------- */
+function renderPrefs() {
+  $("pref-categories").innerHTML = CATEGORIES.filter((c) => c.key !== "all").map((c) => `
+    <div class="pref-row" role="radiogroup" aria-labelledby="lbl-${c.key}">
+      <span id="lbl-${c.key}" class="pref-name">${esc(c.label)}</span>
+      <div class="seg">
+        ${LEVELS.map((l) => `
+          <label>
+            <input type="radio" name="cat-${c.key}" value="${l.key}" ${prefs.categories[c.key] === l.key ? "checked" : ""}>
+            <span>${l.label}</span>
+          </label>`).join("")}
+      </div>
+    </div>`).join("");
+
+  $("pref-colors").innerHTML = COLORS.map((c) => `
+    <label class="swatch">
+      <input type="checkbox" value="${c.key}" ${prefs.colors.includes(c.key) ? "checked" : ""}>
+      <span class="dot" style="background:${c.hex}"></span>
+      <span class="swatch-name">${c.label}</span>
+    </label>`).join("");
+}
+
+function readPrefsFromForm() {
+  const next = defaultPrefs();
+  Object.keys(next.categories).forEach((key) => {
+    const chosen = document.querySelector(`input[name="cat-${key}"]:checked`);
+    if (chosen) next.categories[key] = chosen.value;
+  });
+  next.colors = [...document.querySelectorAll("#pref-colors input:checked")].map((i) => i.value);
+  prefs = next;
+}
+
+function openPrefs() {
+  editingPrefs = true;
+  closeCart();
+  renderPrefs();      // shows the saved choices
+  render();
+}
+
+function savePreferences() {
+  readPrefsFromForm();
+  editingPrefs = false;
+  notice = "";
+  saveState();
+  render();           // suggestions update right away
+}
+
+function cancelPreferences() {
+  editingPrefs = false;
+  render();
+}
 /* ---------- 6. ACTIONS ---------- */
 function startShopping() {
   const amount = Math.floor(Number($("wallet-input").value));
@@ -149,6 +338,7 @@ function startShopping() {
     return;
   }
   $("setup-error").textContent = "";
+  readPrefsFromForm();
   wallet = amount;
   cartIds = [];
   notice = "";
@@ -197,6 +387,9 @@ function resetShopping() {
   cartIds = [];
   suggestedIds = [];
   notice = "";
+  prefs = defaultPrefs();
+  editingPrefs = false;
+  renderPrefs();
   $("wallet-input").value = "";
   cartOpen = false;
   syncCart();
@@ -205,10 +398,17 @@ function resetShopping() {
 
 /* ---------- 7. RENDER ---------- */
 function render() {
-  const started = wallet > 0;
-  $("setup").classList.toggle("hidden", started);
-  $("shop").classList.toggle("hidden", !started);
-  if (!started) return;
+  const showShop = wallet > 0 && !editingPrefs;
+  $("setup").classList.toggle("hidden", showShop);
+  $("shop").classList.toggle("hidden", !showShop);
+
+  // the setup screen doubles as the "edit preferences" screen
+  $("budget-box").classList.toggle("hidden", editingPrefs);
+  $("edit-actions").classList.toggle("hidden", !editingPrefs);
+  $("setup-text").classList.toggle("hidden", editingPrefs);
+  $("setup-title").textContent = editingPrefs ? "Your preferences" : "What's your budget?";
+
+  if (!showShop) return;
 
   const left = remaining();
 
@@ -222,10 +422,10 @@ function render() {
   fill.classList.toggle("low", percent <= 25 && left > 0);
   fill.classList.toggle("empty", left <= 0);
 
-  // run the knapsack on products that are not in the cart and still affordable
-  const available = products.filter(
-    (p) => !cartIds.includes(p.id) && p.price <= left
-  );
+  // knapsack on affordable products not in the cart, using each product's PERSONAL value
+  const available = products
+    .filter((p) => !cartIds.includes(p.id) && p.price <= left)
+    .map((p) => ({ ...p, value: personalValue(p) }));
   const result = knapsack(available, left);
   suggestedIds = result.chosen.map((p) => p.id);
 
@@ -237,14 +437,17 @@ function render() {
 }
 
 function renderProducts(left) {
-  const visible = currentCategory === "all"
-    ? products
-    : products.filter((p) => p.category === currentCategory);
+    const visible = (currentCategory === "all"
+    ? [...products]
+    : products.filter((p) => p.category === currentCategory)
+  ).sort((a, b) => personalValue(b) - personalValue(a) || a.price - b.price);   // highest personal value first
 
   if (visible.length === 0) {
     $("products").innerHTML = `<p class="empty-text">No products in this category yet.</p>`;
     return;
   }
+
+  const maxPV = Math.max(1, ...products.map(personalValue));
 
   $("products").innerHTML = visible.map((p) => {
     const inCart = cartIds.includes(p.id);
@@ -270,7 +473,7 @@ function renderProducts(left) {
         <div class="card-body">
           <div class="card-name">${esc(p.name)}</div>
           <div class="card-price">${money(p.price)}</div>
-          <div class="card-value">Value: ${p.value} / 10</div>
+          ${matchHtml(p, maxPV)}
           ${suggested ? '<span class="tag">Suggested</span>' : ""}
           ${button}
         </div>
@@ -315,11 +518,14 @@ function renderSuggestion(result, left) {
   const totalPrice = result.chosen.reduce((s, p) => s + p.price, 0);
   box.innerHTML = `
     <ul class="suggest-list">
-      ${result.chosen.map((p) => `<li>${esc(p.name)} (${p.category}, ${money(p.price)}, value ${p.value})</li>`).join("")}
+      ${result.chosen.map((p) => `
+        <li>${esc(p.name)} (${p.category}, ${money(p.price)})
+          <span class="why">${esc(whyText(p))}</span>
+        </li>`).join("")}
     </ul>
     <p class="suggest-stats">
       Total price: <b>${money(totalPrice)}</b><br>
-      Total value: <b>${result.totalValue}</b><br>
+      Match score: <b>${result.totalValue}</b><br>
       Left over: <b>${money(left - totalPrice)}</b>
     </p>
     <button class="btn primary" id="add-all-btn">Add all suggested</button>`;
@@ -360,7 +566,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeCart();
 });
 
+$("prefs-btn").addEventListener("click", openPrefs);
+$("save-prefs-btn").addEventListener("click", savePreferences);
+$("cancel-prefs-btn").addEventListener("click", cancelPreferences);
+
 /* ---------- 9. START ---------- */
 loadState();
+renderPrefs();
 readCategoryFromHash();
 render();

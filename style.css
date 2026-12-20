@@ -1,5 +1,5 @@
 :root {
-  --ink: #2a1f2d;          /* aubergine: wallet bar, main text */
+  --ink: #2d1f24;          /* aubergine: wallet bar, main text */
   --ink-soft: #6b5d70;     /* secondary text */
   --paper: #f6ede1;
   --line: #e7d9c6;
@@ -129,6 +129,7 @@ h1, h2 { margin: 0; line-height: 1.2; }
 }
 .card.suggested { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .card.unaffordable { opacity: 0.5; }
+.card.unaffordable .thumb img { filter: grayscale(1); }
 .card.in-cart { background: #eef1f6; }
 
 .thumb {
@@ -355,7 +356,148 @@ input:focus-visible { outline-color: #c9a45c; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
+
+.brand em { color: #e7d9c6; }
+
 .setup-brand {
   color: var(--accent);
   margin-bottom: 0.5rem;
+}
+
+/* category bar styled as a menu */
+.tabs {
+  justify-content: center;
+  gap: 2rem;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.2rem 1.25rem 0;
+  margin: 0;
+  max-width: none;
+}
+.tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.8rem 0.2rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.tab:hover { border-bottom-color: var(--line); }
+.tab.active {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.tab .count { display: none; }
+
+@media (max-width: 600px) {
+  .tabs { justify-content: flex-start; gap: 1.4rem; }
+}
+
+.announce {
+  background: var(--ink-soft) ;
+  color: #fff;
+  text-align: center;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.banner {
+  position: relative;
+}
+.banner img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+}
+.banner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.banner-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.banner-title em { color: #e7d9c6; margin-left: 0.25em; }
+.banner-tagline {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- personalization (setup + edit preferences) ---------- */
+.setup-card { max-width: 540px; }
+
+.pref-title {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.5rem;
+  color: var(--ink);
+}
+.pref-hint { font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; }
+
+.pref-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.pref-name { font-weight: 600; }
+
+/* Love it / OK / Skip segmented control */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 0.35rem 0.8rem; font-size: 0.95rem; background: #fff; color: var(--ink); }
+.seg label + label span { border-left: 1px solid var(--line); }
+.seg input:checked + span { background: var(--ink); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid #c9a45c; outline-offset: -3px; }
+
+/* color swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; }
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 3.4rem;
+  cursor: pointer;
+}
+.swatch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.swatch .dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  transition: box-shadow 0.15s;
+}
+.swatch input:checked + .dot { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+.swatch input:focus-visible + .dot { outline: 3px solid #c9a45c; outline-offset: 3px; }
+.swatch-name { font-size: 0.8rem; color: var(--ink-soft); }
+
+#budget-box, #edit-actions { margin-top: 1.2rem; }
+
+/* match stars and "why suggested" */
+.stars { color: var(--accent); letter-spacing: 0.08em; }
+.why { display: block; font-size: 0.85rem; color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  .pref-row { flex-direction: column; align-items: flex-start; }
 }
