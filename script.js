@@ -6,7 +6,7 @@
    item value        = how useful / important the product is
    ========================================================= */
 
-/* ---------- 1. PRODUCTS (edit names, prices, values, images here) ---------- */
+/* ---------- 1. PRODUCTS ---------- */
 const CURRENCY = "EGP";
 
 const products = [
@@ -27,14 +27,13 @@ const products = [
   { id: 12, name: "Zara brown suede flat shoes",        category: "shoes", price: 650, value: 5, color: "brown", image: "images/shoes/heels1.jpeg" },
   { id: 13, name: "Ming brown satin kitten heels",      category: "shoes", price: 850, value: 5, color: "brown", image: "images/shoes/heels2.jpeg" },
   { id: 14, name: "Pink Coach kitten heels",            category: "shoes", price: 750, value: 5, color: "pink",  image: "images/shoes/heels3.jpeg" },
-  { id: 15, name: "Puma light blue sneakers",           category: "shoes", price: 750, value: 5, color: "blue",  image: "images/shoes/puma1.jpeg" },
+  { id: 15, name: "Puma light blue sneakers",           category: "shoes", price: 750, value: 5, color: "light-blue",  image: "images/shoes/puma1.jpeg" },
   { id: 16, name: "Addidas spezial navy blue",          category: "shoes", price: 650, value: 5, color: "blue",  image: "images/shoes/samba2.jpeg" },
-  { id: 17, name: "Addidas gazelle baby pink special",  category: "shoes", price: 700, value: 5, color: "pink",  image: "images/shoes/samba1.jpeg" },
+  { id: 17, name: "Addidas gazelle baby pink special",  category: "shoes", price: 700, value: 5, color: ["pink","white"],  image: "images/shoes/samba1.jpeg" },
   { id: 18, name: "Saint Lauren classic heels black",   category: "shoes", price: 899, value: 5, color: "black", image: "images/shoes/heels5.jpeg" },
   { id: 19, name: "Ming verne heels cherry red",        category: "shoes", price: 950, value: 5, color: "red",   image: "images/shoes/heels6.jpeg" },
   { id: 20, name: "Chanel classic flat shoes brown",    category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/flat5.jpeg" },
   { id: 21, name: "Suede flat shoes beige",             category: "shoes", price: 850, value: 5, color: "beige", image: "images/shoes/flat6.jpeg" },
-  // the next 9 all share the name "Puma brown sneakers": check each photo and rename / recolor
   { id: 22, name: "Ming beige flat shoes",                category: "shoes", price: 750, value: 5, color: "beige", image: "images/shoes/flat7.jpeg" },
   { id: 23, name: "Zara off white lace heels",         category: "shoes", price: 750, value: 5, color: "beige", image: "images/shoes/heels7.jpeg" },
   { id: 24, name: "Miu miu deep red lace heels",                category: "shoes", price: 750, value: 5, color: "red", image: "images/shoes/heels9.jpeg" },
@@ -43,8 +42,8 @@ const products = [
   { id: 27, name: "Zara verne black heels",                     category: "shoes", price: 750, value: 5, color: "black",      image: "images/shoes/heels12.jpeg" },  // TODO: set from photo
   { id: 28, name: "Zara verne black heels",                category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/heels13.jpeg" },
   { id: 29, name: "Satin black heels",                category: "shoes", price: 750, value: 5, color: "brown", image: "images/shoes/heels15.jpeg" },
-  { id: 30, name: "Puma black and pink sneakers",                category: "shoes", price: 750, value: 5, color: "black", image: "images/shoes/puma3.jpeg" },
-  { id: 31, name: "Samba white and pink sneakers",                category: "shoes", price: 750, value: 5, color: "white", image: "images/shoes/samba4.jpeg" },
+  { id: 30, name: "Puma black and pink sneakers",                category: "shoes", price: 750, value: 5, color: ["black","pink"], image: "images/shoes/puma3.jpeg" },
+  { id: 31, name: "Samba white sneakers",                category: "shoes", price: 750, value: 5, color: ["white","pink"], image: "images/shoes/samba4.jpeg" },
 
   /* ---------- tops (value 6) ---------- */
   { id: 32, name: "Short Trench coat beige",            category: "tops", price: 1750, value: 6, color: "beige", image: "images/tops/coat7.jpeg" },
@@ -54,21 +53,21 @@ const products = [
   { id: 36, name: "Short wool jacket checkered",        category: "tops", price: 1550, value: 6, color: "brown",      image: "images/tops/coat3.jpeg" },     // TODO: set from photo
   { id: 37, name: "Puma jacket multicolor",             category: "tops", price: 1300, value: 6, color: "pink",      image: "images/tops/sweater5.jpeg" },  // multicolor: no single color
   { id: 38, name: "Henley top baby pink",               category: "tops", price: 790,  value: 6, color: "pink",  image: "images/tops/sweater6.jpeg" },
-  { id: 39, name: "Stripes shirt light blue",           category: "tops", price: 550,  value: 6, color: "blue",  image: "images/tops/shirt1.jpeg" },
-  { id: 40, name: "Zip up jacket baby blue",            category: "tops", price: 690,  value: 6, color: "blue",  image: "images/tops/sweater.jpeg" },
+  { id: 39, name: "Stripes shirt light blue",           category: "tops", price: 550,  value: 6, color: "light-blue",  image: "images/tops/shirt1.jpeg" },
+  { id: 40, name: "Zip up jacket baby blue",            category: "tops", price: 690,  value: 6, color: "light-blue",  image: "images/tops/sweater.jpeg" },
   { id: 41, name: "Linen blouse offwhite",              category: "tops", price: 700,  value: 6, color: "white", image: "images/tops/blouse1.jpeg" },
   { id: 42, name: "Short wool jacket warm grey",        category: "tops", price: 1550, value: 6, color: "brown",  image: "images/tops/coat12.jpeg" },
   { id: 43, name: "Off shoulder sweater grey",          category: "tops", price: 650,  value: 6, color: "grey",  image: "images/tops/sweater7.jpeg" },
   { id: 44, name: "Bella shirt grey",                   category: "tops", price: 480,  value: 6, color: "grey",  image: "images/tops/shirt2.jpeg" },
 
   /* ---------- scarves (value 3) ---------- */
-  // all 11 are named "Bella shirt grey", so I left the colors empty: set them from the photos
+ 
   { id: 45, name: "Wool scarf white", category: "scarves", price: 480, value: 3, color: "white", image: "images/scarves/scarf-w2.jpeg" },
   { id: 46, name: "Wool checkerd scarf beige", category: "scarves", price: 480, value: 3, color: "beige", image: "images/scarves/scarf-checkered.jpeg" },
   { id: 47, name: "Wool brown scarf brown", category: "scarves", price: 480, value: 3, color: "brown", image: "images/scarves/scarf-b2.jpeg" },
-  { id: 48, name: "Wool chekered scarf blue and beige", category: "scarves", price: 480, value: 3, color: "blue", image: "images/scarves/scarf-checkered2.jpeg" },
-  { id: 49, name: "Wool chekered scarf brown and beige", category: "scarves", price: 480, value: 3, color: "beige", image: "images/scarves/scarf-checkered3.jpeg" },
-  { id: 50, name: "Wool chekered scarf pink and grey", category: "scarves", price: 480, value: 3, color: "pink", image: "images/scarves/scarf-checkered4.jpeg" },
+  { id: 48, name: "Wool chekered scarf blue and beige", category: "scarves", price: 480, value: 3, color: ["blue","beige","light-blue"], image: "images/scarves/scarf-checkered2.jpeg" },
+  { id: 49, name: "Wool chekered scarf brown and beige", category: "scarves", price: 480, value: 3, color: ["beige","brown"], image: "images/scarves/scarf-checkered3.jpeg" },
+  { id: 50, name: "Wool chekered scarf pink and grey", category: "scarves", price: 480, value: 3, color: ["pink","grey"], image: "images/scarves/scarf-checkered4.jpeg" },
   { id: 51, name: "Wool chekered scarf navy blue", category: "scarves", price: 480, value: 3, color: "blue", image: "images/scarves/scarf-n.jpeg" },
   { id: 52, name: "Wool chekered scarf grey", category: "scarves", price: 480, value: 3, color: "grey", image: "images/scarves/scarf-g.jpeg" },
   { id: 53, name: "Wool chekered scarf pink", category: "scarves", price: 480, value: 3, color: "pink", image: "images/scarves/scarf-p.jpeg" },
@@ -100,20 +99,27 @@ const COLORS = [
   { key: "brown",  label: "Brown",  hex: "#7a5236", words: "brown|chocolate" },
   { key: "grey",   label: "Grey",   hex: "#9a9499", words: "grey|gray" },
   { key: "pink",   label: "Pink",   hex: "#e8a5b8", words: "pink|blush" },
-  { key: "red",    label: "Red",    hex: "#b3283a", words: "red|cherry|burgandy|burgundy" },
-  { key: "blue",   label: "Blue",   hex: "#6f9ac8", words: "blue|navy" },
-  { key: "purple", label: "Purple", hex: "#6d3b6e", words: "plum|purple|lilac" }
+  { key: "red",    label: "Red",    hex: "#790c1aff", words: "red|cherry|burgandy|burgundy" },
+  { key: "light-blue",   label: "Light blue",   hex: "#5d8abaff", words: "blue|light blue" },
+  { key: "blue",   label: "Blue",   hex: "#0e3c6cff", words: "blue|navy" },
+  { key: "purple", label: "Purple", hex: "#714471ff", words: "plum|purple|lilac" }
 ];
 
-function detectColor(name) {
-  const hit = COLORS.find((c) => new RegExp(`\\b(${c.words})\\b`, "i").test(name));
-  return hit ? hit.key : "";
+// every color word found in a name, e.g. "black and white scarf" -> ["black", "white"]
+function detectColors(name) {
+  return COLORS
+    .filter((c) => new RegExp(`\\b(${c.words})\\b`, "i").test(name))
+    .map((c) => c.key);
 }
 
-// unique ids + a color for every product (add  color: "beige"  to a product to override)
-products.forEach((p, i) => {
-  p.id = i + 1;
-  p.color = p.color || detectColor(p.name);
+// give every product a colors array (accepts color: "beige" or colors: ["black", "white"])
+products.forEach((p) => {
+  const given = p.colors ?? p.color;
+  if (given === undefined) {
+    p.colors = detectColors(p.name);                          // nothing written: read it from the name
+  } else {
+    p.colors = Array.isArray(given) ? given : given ? [given] : [];   // "" or [] means no color
+  }
 });
 
 function defaultPrefs() {
@@ -127,7 +133,7 @@ let editingPrefs = false;       // true while the preferences screen is open
 // the knapsack value: base value x category weight + color bonus (whole number)
 function personalValue(p) {
   const level = LEVELS.find((l) => l.key === prefs.categories[p.category]) || LEVELS[1];
-  const bonus = p.color && prefs.colors.includes(p.color) ? COLOR_BONUS : 0;
+  const bonus = p.colors.some((c) => prefs.colors.includes(c)) ? COLOR_BONUS : 0;
   return Math.max(0, Math.round(p.value * level.weight + bonus));
 }
 
@@ -135,15 +141,15 @@ function colorLabel(key) {
   return (COLORS.find((c) => c.key === key) || {}).label || key;
 }
 
-// short reason shown under each suggested item
 function whyText(p) {
   const parts = [];
   if (prefs.categories[p.category] === "love") {
     const cat = (CATEGORIES.find((c) => c.key === p.category) || {}).label || p.category;
     parts.push(`love ${cat.toLowerCase()}`);
   }
-  if (p.color && prefs.colors.includes(p.color)) {
-    parts.push(`picked ${colorLabel(p.color).toLowerCase()}`);
+  const matches = p.colors.filter((c) => prefs.colors.includes(c));
+  if (matches.length) {
+    parts.push(`picked ${matches.map((c) => colorLabel(c).toLowerCase()).join(" and ")}`);
   }
   return parts.length ? `You ${parts.join(" and ")}` : "Great value for your budget";
 }
